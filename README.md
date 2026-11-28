@@ -10,7 +10,7 @@ Anandita Dakshayani Garimella, SE26MAID034
 
 # Abstract
 
-On tag-driven social media platforms like Tumblr, users rely heavily on metadata to find like-minded users, form communities and discover content based on shared interests. The aim of this project is to investigate whether posts belonging to different fashion subcultures on Tumblr receive different levels of engagement (notes). Data was collected from public Tumblr posts using its official API for five aesthetic tags between 1 July 2026 and 31 October 2026. The tags were selected from eight initial candidates based on posting volume, and the collected data was checked for gaps and daily posting consistency before being cleaned into 33,065 original posts. Engagement across the dataset is extremely skewed, with a median of 5 notes compared to a mean of 89, and some posts receiving as many as 52,287 notes. To investigate differences in engagement, a Kruskal-Wallis test was conducted, followed by Holm-corrected Mann–Whitney comparisons and additional robustness checks. The results show statistically significant differences in engagement between the five subcultures, with dark academia receiving the highest engagement and streetwear receiving the lowest (median of 0 notes). However, the differences between cottagecore, grunge and ootd are relatively small. The effect also becomes weaker when the influence of highly active blogs is controlled for. Overall, the findings suggest an association between fashion subcultures and post engagement, although the effect is relatively small to medium. These results are limited to the four-month sample and should not be interpreted as predictions of future fashion trends.
+On tag-driven social media platforms like Tumblr, users rely heavily on metadata to find like-minded users, form communities and discover content based on shared interests. The aim of this project is to investigate whether posts belonging to different fashion subcultures on Tumblr receive different levels of engagement (notes). Data was collected from public Tumblr posts using its official API for five aesthetic tags between 1 July 2026 and 31 October 2026. The tags were selected from eight initial candidates based on posting volume, and the collected data was checked for gaps and daily posting consistency before being cleaned into 33,065 original posts. Engagement across the dataset is extremely skewed, with a median of 5 notes compared to a mean of 89, and some posts receiving as many as 52,287 notes. To investigate differences in engagement, a Kruskal-Wallis test was conducted, followed by Holm-corrected Mann–Whitney comparisons for each pair of tags. Each blog was limited to at most 25 posts per tag so that a few very active blogs would not dominate. The results show statistically significant differences in engagement between the five subcultures, with dark academia receiving the highest engagement and streetwear receiving the lowest (median of 0 notes). However, the differences between cottagecore, grunge and ootd are relatively small. The effect also becomes weaker when the influence of highly active blogs is controlled for. Overall, the findings suggest an association between fashion subcultures and post engagement, although the effect is relatively small to medium. These results are limited to the four-month sample and should not be interpreted as predictions of future fashion trends.
 
 # 1. Introduction
 
@@ -26,8 +26,8 @@ Fashion aesthetics spread online as tags and communities. Whether some aesthetic
 
 ## 1.3 Contributions
 
-- Self-collected dataset from Tumblr acquired using an official Tumblr API.
-- Hypothesis test suited to skewed, zero-heavy engagement data, with effect sizes and robustness checks for the dependence that comes from reputed blogs.
+1. Self-collected dataset from Tumblr acquired using an official Tumblr API.
+2. Hypothesis test suited to skewed, zero-heavy engagement data.
 
 ## 1.4 Scope
 
@@ -43,16 +43,18 @@ Eight candidate tags collected in the same span of 1 July 2026 to 31 October 202
 
 | Tag | Posts Collected | Posts per Day | Decision |
 | --- | --- | --- | --- |
-| cottagecore | 8248 | 67.1 | Kept |
-| dark_academia | 8059 | 66.1 | Kept |
-| grunge | 7018 | 57.6 | Kept |
-| ootd | 6060 | 49.6 | Kept |
-| streetwear | 3680 | 30.4 | Kept |
+| cottagecore | 8,248 | 67.1 | Kept |
+| dark_academia | 8,128 | 66.1 | Kept |
+| grunge | 7,083 | 57.6 | Kept |
+| ootd | 6,097 | 49.6 | Kept |
+| streetwear | 3,743 | 30.4 | Kept |
 | vintage_fashion | 1122 | 9.1 | Dropped |
 | y2k_fashion | 292 | 2.4 | Dropped |
 | fashion | 0 | 0 | Dropped |
 
 *Table 1: Candidate tags*
+
+Counts include 233 posts that were tagged with more than one of the five tags; they appear once in the final dataset of 33,065 posts.
 
 ## 2.2 Cleaning and features
 
@@ -88,7 +90,7 @@ The candidate tags were chosen by judgment, not systematically, so the five tags
 
 ## 3.1 Variables
 
-The outcome is the note count of the post. For confidence intervals and models log(1+notes) was used and +1 was used to handle posts with zero notes. The explanatory variable is the tag (subculture) and secondary variables are media (yes or no), number of tags, text length, number of links.
+The outcome is the note count of the post. For plots and summaries log(1+notes) was used and +1 was used to handle posts with zero notes. The explanatory variable is the tag (subculture) and secondary variables are media (yes or no), number of tags, text length, number of links.
 
 ## 3.2 Tests or models
 
@@ -113,7 +115,7 @@ From Figure 2, shows the same pattern within each tag, with streetwear having th
 
 ![Figure 1: Distribution of engagement: raw notes, log(1+notes) and normal Q-Q plot](https://raw.githubusercontent.com/anandita-3217/Artemis_EDS_Project/main/Figures/fig_distribution.png)
 
-*Figure 1. Distribution of engagement: raw notes, log(1+notes) and normal Q-Q plot.*
+*Figure 1: Distribution of engagement: raw notes, log(1+notes) and normal Q-Q plot.*
 
 ![Figure 2: Distribution of engagement by tag](https://raw.githubusercontent.com/anandita-3217/Artemis_EDS_Project/main/Figures/fig_distributions_by_tag.png)
 
@@ -121,14 +123,12 @@ From Figure 2, shows the same pattern within each tag, with streetwear having th
 
 ## 5.2 Main Test
 
-Table 4 shows the Kruskal–Wallis results in all four variants. H0 is always rejected. The effect size is about medium on uncapped data, falls to between small and medium once prolific blogs are controlled, and is largest in the balanced sample because that sample gives the small streetwear group the same weight as the others. Figure 3 shows the engagement of each tag.
+Table 3 shows the Kruskal–Wallis results. H0 is rejected in both versions (p < 0.001). The effect size is η²_H = 0.055 on the capped data, between small and medium, and 0.118 without the cap, so part of the apparent gap came from a few very active blogs. Figure 3 shows the engagement of each tag. Dark academia has the highest median (6 notes), cottagecore and grunge follow (5), then ootd (4), and streetwear is far lowest (0).
 
 | Variant | H (df = 4) | p | η²_H |
 | --- | --- | --- | --- |
 | Uncapped (32,832 posts) | 3,877.4 | < 0.001 | 0.118 |
 | Capped, main (21,809 posts) | 1,194.9 | < 0.001 | 0.055 |
-| Balanced (1,181 per tag) | 901.2 | < 0.001 | 0.152 |
-| Blog level | 288.6 | < 0.001 | 0.036 |
 
 *Table 3: Kruskal–Wallis test of log(1 + notes) across the five tags*
 
@@ -136,22 +136,39 @@ Table 4 shows the Kruskal–Wallis results in all four variants. H0 is always re
 
 *Figure 3: Engagement (log(1 + notes)) by fashion subculture, capped data (outliers hidden).*
 
+## 5.3 Pairwise comparisons
+
+Table 4 lists the ten pairwise comparisons on the capped data. All are statistically significant, but the sizes differ greatly. Streetwear is clearly lowest (a random post from any other tag beats a streetwear post about 75–80% of the time), dark academia is moderately ahead of the middle group (54–57%), and cottagecore, grunge and ootd are separated by only 51–53%.
+
+| Tag a | Tag b | P(a > b) | Holm p |
+| --- | --- | --- | --- |
+| cottagecore | dark academia | 0.462 | < 0.001 |
+| cottagecore | grunge | 0.520 | 0.0015 |
+| cottagecore | ootd | 0.534 | < 0.001 |
+| cottagecore | streetwear | 0.781 | < 0.001 |
+| dark academia | grunge | 0.557 | < 0.001 |
+| dark academia | ootd | 0.571 | < 0.001 |
+| dark academia | streetwear | 0.803 | < 0.001 |
+| grunge | ootd | 0.514 | 0.015 |
+| grunge | streetwear | 0.758 | < 0.001 |
+| ootd | streetwear | 0.749 | < 0.001 |
+
+*Table 4: Pairwise Mann–Whitney comparisons (capped data, Holm-adjusted).*
+
 # 6. Analysis and Conclusion
 
 ## 6.1 Interpretation
 
-Engagement does differ by subculture, so H0 is rejected. The difference is real but modest apart from streetwear, and it is smaller than the uncapped analysis suggests: a good part of the apparent gap came from a few very active accounts.
+Engagement does differ by subculture, so H0 is rejected. The difference is clear for dark academia (highest) and streetwear (lowest), and small among cottagecore, grunge and ootd.
 
 **Streetwear.** Its low engagement survives the per-blog cap (median 0, about half the posts with no notes), so it is not just five blogs. Its posts come from only 375 blogs, and some of the most active behave like templated accounts (hundreds of posts with identical text length). I cannot tell from this data whether the low engagement reflects the aesthetic or the kinds of accounts that use the tag, for example shops. This should be read as a hypothesis, not a finding.
 
 **Dark academia and the others.** Dark academia has the highest engagement and also the lowest media share (about 70%); one possible reading is a more text-oriented community, but the data do not test that. Cottagecore, grunge and ootd differ by only 1–3 percentage points in the probability that one post beats another, so with several thousand posts per tag, statistical significance there says little about practical importance.
 
-**Correlates.** Posts with more tags tend to get more notes, which fits the idea that tags help posts be found, but this is an association. Post age is positively related to notes, so older posts have had longer to collect them. Median post age is similar across tags (about 76–89 days), so age is unlikely to explain the tag differences.
-
 ## 6.2 Limitations
 
 - Tag-based sampling and volume-based tag selection: the results describe fairly popular aesthetics on one platform and do not represent fashion or Tumblr as a whole.
-- Posts from the same blog are correlated. The cap and the blog-level analysis reduce this but do not remove it, and the cap changes the target population from all posts to a typical blog's posts.
+- Posts from the same blog are correlated. The cap reduces this but does not remove it, and the cap changes the target population from all posts to a typical blog's posts.
 - No follower counts, so blog size is an unmeasured confounder; notes are a snapshot at collection time.
 
 ## 6.3 Conclusion and future work
@@ -162,7 +179,7 @@ However, these findings should be interpreted in light of several limitations. F
 
 # 7. Ethics and Reproducibility
 
-- **Ethics:** All of the data is collected from the publicly available Tumblr posts using an API. All of the Blog names were anonymized by hashing their usernames to ensure the privacy of the posters.
+- **Ethics:** All of the data is collected from the publicly available Tumblr posts using an API. All of the Blog names were pseudonymised by hashing their usernames to ensure the privacy of the posters.
 - **Reproducibility:** fixed random seed (42)
 - **Existing code and tools used:** pytumblr, pandas, numpy, matplotlib and scipy.
 - **AI-assistance:** used Claude to research on types of tests that work with data that doesn't follow a normal distribution.
