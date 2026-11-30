@@ -66,7 +66,7 @@ The API's legacy fields turned out to be unreliable. By the legacy type field, 9
 - **Text:** text length and word count after stripping HTML, and number of links.
 - **Tags and timing:** number of tags on the post, hour and weekday of posting, and post age in days (to a reference date of 21 November 2026, since notes accumulate with time).
 
-## 2.3 Final dataset
+## 2.3 [Final dataset](https://github.com/anandita-3217/Artemis_EDS_Project/blob/main/data.csv)
 
 33,065 original posts and 28 columns. Engagement (note_count) has a median of 5, a mean of 89.4, a standard deviation of 706.2 and a maximum of 52,287, and a quarter of posts have one note or fewer. There are no missing values. Blog identifiers are pseudonymised.
 
