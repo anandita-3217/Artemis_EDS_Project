@@ -183,3 +183,13 @@ However, these findings should be interpreted in light of several limitations. F
 - **Reproducibility:** fixed random seed (42)
 - **Existing code and tools used:** pytumblr, pandas, numpy, matplotlib and scipy.
 - **AI-assistance:** used Claude to research on types of tests that work with data that doesn't follow a normal distribution.
+
+# 8. Running the Code
+> Data Collection
+```python
+python collect.py --tag "[tagname]" --start-date 2026-08-01 --end-date 2026-10-31
+python flatten.py --salt "my-secret" --start-date 2026-07-01 --end-date 2026-10-31
+```
+To run the Notebook:
+1. Connect to a runtime
+2. Once connected click the play button next to the selected code cell
