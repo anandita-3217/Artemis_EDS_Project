@@ -194,5 +194,5 @@ To run the Notebook:
 1. Connect to a runtime
 2. Once connected click the play button next to the selected code cell
 
-<!-- # 9. [Demo](https://youtu.be/rSNYbkpUVHs)
--->
+# 9. [Demo](https://youtu.be/rSNYbkpUVHs)
+
