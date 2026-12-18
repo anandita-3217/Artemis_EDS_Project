@@ -193,3 +193,6 @@ python flatten.py --salt "my-secret" --start-date 2026-07-01 --end-date 2026-10-
 To run the Notebook:
 1. Connect to a runtime
 2. Once connected click the play button next to the selected code cell
+
+# 9. [Demo](https://youtu.be/rSNYbkpUVHs)
+
